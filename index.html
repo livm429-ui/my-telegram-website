@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Telegram Website</title>
+</head>
+
+<body>
+
+<h1>My Website</h1>
+
+<button onclick="sendTelegram()">
+  Send Telegram Alert
+</button>
+
+<script>
+async function sendTelegram() {
+  await fetch("http://localhost:3000/send", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: "Someone clicked my website button 🚀"
+    })
+  });
+
+  alert("Telegram message sent!");
+}
+</script>
+
+</body>
+</html>
